@@ -1,81 +1,85 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Tableau de bord — Centre de Livraison</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
+# Centre de Livraison de Repas
 
-<div id="topbarTarget"></div>
+Une application web complète pour digitaliser la gestion d'une équipe de préparation de commandes dans un centre de livraison de repas.
 
-<div class="page-content">
-  <div class="row g-4 mb-4" id="statCards"></div>
+## Objectif
 
-  <div class="row g-4 mb-4">
-    <div class="col-lg-8">
-      <div class="chart-box">
-        <h5>Productivité mensuelle</h5>
-        <p class="sub">Commandes préparées et erreurs détectées</p>
-        <div class="chart-canvas-wrap"><canvas id="chartProductivite"></canvas></div>
-      </div>
-    </div>
-    <div class="col-lg-4">
-      <div class="chart-box">
-        <h5>Répartition des statuts</h5>
-        <p class="sub">Vue d'ensemble des commandes</p>
-        <div class="chart-canvas-wrap"><canvas id="chartStatuts"></canvas></div>
-      </div>
-    </div>
-  </div>
+Centraliser :
+- la gestion des **préparateurs** (CRUD)
+- la gestion des **commandes** (statuts, affectation)
+- le **contrôle qualité** (déclaration d'erreurs)
+- le calcul automatique des **bonus** et **pénalités**
 
-  <div class="row g-4 mb-4">
-    <div class="col-lg-6">
-      <div class="chart-box">
-        <h5>Top 5 préparateurs (commandes)</h5>
-        <p class="sub">Les plus productifs du mois</p>
-        <div class="chart-canvas-wrap"><canvas id="chartTopPrepa"></canvas></div>
-      </div>
-    </div>
-    <div class="col-lg-6">
-      <div class="chart-box">
-        <h5>Taux d'erreur par préparateur</h5>
-        <p class="sub">Contrôles qualité analysés</p>
-        <div class="chart-canvas-wrap"><canvas id="chartErreurs"></canvas></div>
-      </div>
-    </div>
-  </div>
+## Structure du projet
 
-  <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
-      <h5><i class="bi bi-clock-history me-2 text-gold"></i> Dernières commandes</h5>
-      <a href="commandes.html" class="btn btn-sm btn-outline-dark rounded-pill">Voir tout <i class="bi bi-arrow-right ms-1"></i></a>
-    </div>
-    <div class="table-wrap">
-      <table class="table table-hover align-middle">
-        <thead>
-          <tr>
-            <th>Commande</th>
-            <th>Préparateur</th>
-            <th>Articles</th>
-            <th>Date</th>
-            <th>Statut</th>
-          </tr>
-        </thead>
-        <tbody id="lastOrders"></tbody>
-      </table>
-    </div>
-  </div>
-</div>
+centre_livraison_repas/
+├── index.html                  # Landing page + connexion
+├── README.md
+├── package.json
+├── assets/
+│   ├── css/
+│   │   └── style.css           # Design global (SaaS Premium)
+│   ├── js/                     # (librairies chargées via CDN dans le projet)
+│   └── images/
+├── pages/
+│   ├── dashboard.html          # Vue d'ensemble
+│   ├── preparateurs.html       # CRUD préparateurs
+│   ├── commandes.html          # CRUD commandes + filtres
+│   ├── controles.html          # Contrôle qualité
+│   ├── bonus.html              # Bonus & pénalités
+│   ├── statistiques.html       # Graphiques Chart.js
+│   ├── profil.html             # Mon profil
+│   └── parametres.html         # MDP + thème + reset
+├── scripts/
+│   ├── login.js
+│   ├── connectedUser.js        # Injection sidebar/topbar
+│   ├── storage.js              # DB (localStorage) + métier
+│   ├── dashboard.js
+│   ├── preparateurs.js
+│   ├── commandes.js
+│   ├── controles.js
+│   ├── bonus.js
+│   └── statistiques.js
+└── data/
+    └── db.json                 # Structure + échantillon documenté
+```
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="../scripts/storage.js"></script>
-<script src="../scripts/connectedUser.js"></script>
-<script src="../scripts/dashboard.js"></script>
-</body>
-</html>
+---
+
+## 🚀 Démarrage
+
+Aucun build requis — c'est une application **HTML/CSS/JS.
+
+### 1. Ouvrir directement
+Double-cliquez sur `index.html` — ça fonctionne.
+
+### 2. Avec un serveur local (recommandé)
+```bash
+# Option A : Python
+python3 -m http.server 8080
+
+# Option B : Node.js
+npx serve .
+# puis http://localhost:8080
+```
+
+##  Identifiants de test 
+| Champ | Valeur |
+|---|---|
+| **Email** | `admin@gmail.com` |
+| **Mot de passe** | `1234` |
+
+
+
+## Base de données
+
+Le fichier `data/db.json` décrit la **structure** attendue :
+
+- `users` (1 administrateur)
+- `preparateurs` (15 préparateurs)
+- `commandes` (100 commandes générées dynamiquement)
+- `controles` (30 contrôles qualité)
+
+Au premier chargement, `scripts/storage.js` **génère automatiquement** un jeu de données réaliste et le stocke dans `localStorage` (clé `centre_livraison_db_v1`).
+
+Vous pouvez **réinitialiser** la base à tout moment depuis la page `Paramètres`.
