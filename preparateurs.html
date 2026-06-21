@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bonus & Pénalités — Centre de Livraison</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div id="topbarTarget"></div>
+
+<div class="page-content">
+  <div class="alert alert-light small rounded-3 border d-flex align-items-center gap-2" role="alert">
+    <i class="bi bi-info-circle-fill text-gold" style="color:var(--gold);"></i>
+    <span><strong>Règles métier :</strong> TauxErreur = (erreurs / contrôles) × 100 · Pénalité = 20 DH × nbErreurs · Bonus = +15% taux horaire si 0% erreur ET > 100 commandes.</span>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-sm-6 col-lg-3"><div class="stat-card"><div class="stat-label">Préparateurs éligibles</div><div class="stat-value" id="sumEligible">0</div><span class="stat-trend"><i class="bi bi-gift"></i> Bonus qualité</span><div class="stat-icon"><i class="bi bi-trophy-fill"></i></div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="stat-card"><div class="stat-label">Primes totales</div><div class="stat-value" id="sumBonus">0 DH</div><span class="stat-trend"><i class="bi bi-arrow-up"></i> +15% taux horaire</span><div class="stat-icon" style="background:var(--gold);color:#fff;"><i class="bi bi-gift-fill"></i></div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="stat-card"><div class="stat-label">Pénalités totales</div><div class="stat-value" id="sumPen">0 DH</div><span class="stat-trend down"><i class="bi bi-arrow-down"></i> 20 DH / erreur</span><div class="stat-icon" style="background:var(--danger);color:#fff;"><i class="bi bi-exclamation-triangle"></i></div></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="stat-card"><div class="stat-label">Taux d'erreur moyen</div><div class="stat-value" id="sumTaux">0%</div><span class="stat-trend down"><i class="bi bi-percent"></i> Objectif 0%</span><div class="stat-icon"><i class="bi bi-activity"></i></div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h5><i class="bi bi-calculator me-2"></i> Calcul individuel — Bonus & Pénalités</h5></div>
+    <div class="table-wrap">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Préparateur</th>
+            <th class="text-center">Commandes</th>
+            <th class="text-center">Contrôles</th>
+            <th class="text-center">Erreurs</th>
+            <th class="text-center">Taux erreur</th>
+            <th class="text-end">Pénalité</th>
+            <th class="text-end">Taux horaire</th>
+            <th class="text-end">Bonus</th>
+            <th class="text-end">Salaire final</th>
+            <th class="text-center">Statut</th>
+          </tr>
+        </thead>
+        <tbody id="bonusTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../scripts/storage.js"></script>
+<script src="../scripts/connectedUser.js"></script>
+<script src="../scripts/bonus.js"></script>
+</body>
+</html>

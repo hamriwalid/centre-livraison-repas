@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contrôle Qualité — Centre de Livraison</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div id="topbarTarget"></div>
+
+<div class="page-content">
+  <div class="row g-4 mb-4">
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card"><div class="stat-label">Contrôles effectués</div><div class="stat-value" id="kpiTotal">0</div><span class="stat-trend"><i class="bi bi-check2-all"></i> Total</span><div class="stat-icon"><i class="bi bi-clipboard2-check-fill"></i></div></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card"><div class="stat-label">Conformes</div><div class="stat-value" id="kpiOk">0</div><span class="stat-trend"><i class="bi bi-check-circle"></i> Sans erreur</span><div class="stat-icon" style="background:var(--success);color:#fff;"><i class="bi bi-shield-check"></i></div></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card"><div class="stat-label">Non conformes</div><div class="stat-value" id="kpiKo">0</div><span class="stat-trend down"><i class="bi bi-x-circle"></i> Avec erreur(s)</span><div class="stat-icon" style="background:var(--danger);color:#fff;"><i class="bi bi-exclamation-triangle"></i></div></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <div class="stat-card gold"><div class="stat-label">Pénalités totales</div><div class="stat-value" id="kpiPen">0 DH</div><span class="stat-trend down"><i class="bi bi-arrow-down"></i> 20 DH / erreur</span><div class="stat-icon"><i class="bi bi-cash-coin"></i></div></div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card">
+        <div class="card-header"><h5><i class="bi bi-plus-circle me-2"></i> Nouveau contrôle qualité</h5></div>
+        <div class="card-body">
+          <form id="controleForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Commande *</label>
+              <select class="form-select" id="ctrlCommande" required>
+                <option value="" disabled selected>Choisir une commande...</option>
+              </select>
+              <small class="text-muted" id="ctrlInfo"></small>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Date du contrôle *</label>
+              <input type="date" class="form-control" id="ctrlDate" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Erreurs détectées</label>
+              <div class="d-flex flex-column gap-2" id="erreursChecklist">
+                <label class="d-flex align-items-center gap-2 p-2 rounded border"><input type="checkbox" class="err-check" value="Oubli de boisson"> Oubli de boisson</label>
+                <label class="d-flex align-items-center gap-2 p-2 rounded border"><input type="checkbox" class="err-check" value="Oubli de couvert"> Oubli de couvert</label>
+                <label class="d-flex align-items-center gap-2 p-2 rounded border"><input type="checkbox" class="err-check" value="Oubli de sauce"> Oubli de sauce</label>
+                <label class="d-flex align-items-center gap-2 p-2 rounded border"><input type="checkbox" class="err-check" value="Erreur d'article"> Erreur d'article</label>
+              </div>
+            </div>
+            <div class="alert alert-light small rounded-3" id="ctrlResult"></div>
+            <button type="submit" class="btn btn-dark w-100 rounded-pill py-2">Enregistrer le contrôle</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5><i class="bi bi-clock-history me-2"></i> Historique des contrôles</h5>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-hover align-middle">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Commande</th>
+                <th>Préparateur</th>
+                <th>Date</th>
+                <th>Résultat</th>
+                <th>Erreurs</th>
+                <th>Pénalité</th>
+              </tr>
+            </thead>
+            <tbody id="ctrlTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../scripts/storage.js"></script>
+<script src="../scripts/connectedUser.js"></script>
+<script src="../scripts/controles.js"></script>
+</body>
+</html>
